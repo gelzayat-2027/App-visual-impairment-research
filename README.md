@@ -132,4 +132,4 @@ CSV columns: `page, edge_threshold, tolerance_px, compute_ms, review_s, manual_s
 - **Efficiency figures in the paper** remain estimates until measured with the tab-5 module on a documented sample.
 
 ### Citing and licence
-Cite a specific release in the paper, e.g. *AccessibleStoryViewer v1.0.0*. Licence: **[to be set by the author before publication]**.
+Cite a specific release in the paper, e.g. *AccessibleStoryViewer v1.0.0*. Licence: **[ghada elzayat]**.
