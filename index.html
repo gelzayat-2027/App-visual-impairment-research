@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة المعالجة الحسية لرسوم الأطفال ذوي الإعاقة البصرية (نسخة محدّثة)</title>
+    <style>
+/* بديل ثابت لـ cdn.tailwindcss.com: يغطي الأدوات المستخدمة فقط */
+*,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}html{line-height:1.5;-webkit-text-size-adjust:100%}body{margin:0;line-height:inherit}h1,h2,h3,p{margin:0;font-size:inherit;font-weight:inherit}hr{height:0;color:inherit;border-top-width:1px}button,input,select,textarea{font-family:inherit;font-size:100%;line-height:inherit;color:inherit;margin:0;padding:0}button{background:transparent;cursor:pointer}canvas,img{display:block;max-width:100%}textarea{resize:vertical}label{display:inline}
+.gap-1{gap:0.25rem}
+.gap-2{gap:0.5rem}
+.gap-3{gap:0.75rem}
+.gap-4{gap:1rem}
+.gap-6{gap:1.5rem}
+.p-1\.5{padding:0.375rem}
+.p-2{padding:0.5rem}
+.p-2\.5{padding:0.625rem}
+.p-3{padding:0.75rem}
+.p-4{padding:1rem}
+.p-6{padding:1.5rem}
+.p-8{padding:2rem}
+.pb-2{padding-bottom:.5rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.mb-1{margin-bottom:.25rem}
+.mb-4{margin-bottom:1rem}
+.mt-1{margin-top:.25rem}
+.my-1{margin-top:.25rem;margin-bottom:.25rem}
+.my-2{margin-top:.5rem;margin-bottom:.5rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.block{display:block}
+.flex{display:flex}
+.grid{display:grid}
+.relative{position:relative}
+.sticky{position:sticky}
+.top-0{top:0}
+.z-50{z-index:50}
+.h-full{height:100%}
+.w-full{width:100%}
+.max-w-full{max-width:100%}
+.min-h-screen{min-height:100vh}
+.min-h-\[500px\]{min-height:500px}
+.overflow-hidden{overflow:hidden}
+.flex-1{flex:1 1 0%}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.text-xs{font-size:.75rem;line-height:1rem}
+.text-sm{font-size:.875rem;line-height:1.25rem}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.text-6xl{font-size:3.75rem;line-height:1}
+.text-\[11px\]{font-size:11px}
+.text-center{text-align:center}
+.text-right{text-align:right}
+.font-bold{font-weight:700}
+.font-semibold{font-weight:600}
+.border{border-width:1px}
+.border-4{border-width:4px}
+.border-b{border-bottom-width:1px}
+.border-t{border-top-width:1px}
+.rounded{border-radius:.25rem}
+.rounded-lg{border-radius:.5rem}
+.rounded-xl{border-radius:.75rem}
+.shadow-sm{box-shadow:0 1px 2px 0 rgba(0,0,0,.05)}
+.shadow-md{box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1)}
+.cursor-crosshair{cursor:crosshair}
+.cursor-pointer{cursor:pointer}
+.transition{transition-property:color,background-color,border-color,opacity,box-shadow,transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}
+.accent-amber-500{accent-color:#f59e0b}
+.container{width:100%}
+@media (min-width:640px){.container{max-width:640px}}
+@media (min-width:768px){.container{max-width:768px}}
+@media (min-width:1024px){.container{max-width:1024px}}
+.bg-white{background-color:#fff}
+.text-white{color:#fff}
+.bg-gray-100{background-color:#f3f4f6}
+.text-gray-100{color:#f3f4f6}
+.border-gray-100{border-color:#f3f4f6}
+.bg-gray-300{background-color:#d1d5db}
+.text-gray-300{color:#d1d5db}
+.border-gray-300{border-color:#d1d5db}
+.bg-gray-400{background-color:#9ca3af}
+.text-gray-400{color:#9ca3af}
+.border-gray-400{border-color:#9ca3af}
+.bg-gray-500{background-color:#6b7280}
+.text-gray-500{color:#6b7280}
+.border-gray-500{border-color:#6b7280}
+.bg-gray-700{background-color:#374151}
+.text-gray-700{color:#374151}
+.border-gray-700{border-color:#374151}
+.bg-gray-800{background-color:#1f2937}
+.text-gray-800{color:#1f2937}
+.border-gray-800{border-color:#1f2937}
+.bg-gray-900{background-color:#111827}
+.text-gray-900{color:#111827}
+.border-gray-900{border-color:#111827}
+.bg-gray-950{background-color:#030712}
+.text-gray-950{color:#030712}
+.border-gray-950{border-color:#030712}
+.bg-gray-200{background-color:#e5e7eb}
+.text-gray-200{color:#e5e7eb}
+.border-gray-200{border-color:#e5e7eb}
+.bg-amber-300{background-color:#fcd34d}
+.text-amber-300{color:#fcd34d}
+.border-amber-300{border-color:#fcd34d}
+.bg-amber-400{background-color:#fbbf24}
+.text-amber-400{color:#fbbf24}
+.border-amber-400{border-color:#fbbf24}
+.bg-amber-500{background-color:#f59e0b}
+.text-amber-500{color:#f59e0b}
+.border-amber-500{border-color:#f59e0b}
+.bg-amber-600{background-color:#d97706}
+.text-amber-600{color:#d97706}
+.border-amber-600{border-color:#d97706}
+.bg-amber-800{background-color:#92400e}
+.text-amber-800{color:#92400e}
+.border-amber-800{border-color:#92400e}
+.bg-amber-950{background-color:#451a03}
+.text-amber-950{color:#451a03}
+.border-amber-950{border-color:#451a03}
+.bg-emerald-300{background-color:#6ee7b7}
+.text-emerald-300{color:#6ee7b7}
+.border-emerald-300{border-color:#6ee7b7}
+.bg-emerald-600{background-color:#059669}
+.text-emerald-600{color:#059669}
+.border-emerald-600{border-color:#059669}
+.bg-emerald-700{background-color:#047857}
+.text-emerald-700{color:#047857}
+.border-emerald-700{border-color:#047857}
+.bg-emerald-800{background-color:#065f46}
+.text-emerald-800{color:#065f46}
+.border-emerald-800{border-color:#065f46}
+.bg-emerald-950{background-color:#022c22}
+.text-emerald-950{color:#022c22}
+.border-emerald-950{border-color:#022c22}
+.bg-rose-300{background-color:#fda4af}
+.text-rose-300{color:#fda4af}
+.border-rose-300{border-color:#fda4af}
+.bg-rose-800{background-color:#9f1239}
+.text-rose-800{color:#9f1239}
+.border-rose-800{border-color:#9f1239}
+.bg-rose-950{background-color:#4c0519}
+.text-rose-950{color:#4c0519}
+.border-rose-950{border-color:#4c0519}
+.bg-blue-500{background-color:#3b82f6}
+.text-blue-500{color:#3b82f6}
+.border-blue-500{border-color:#3b82f6}
+.bg-blue-600{background-color:#2563eb}
+.text-blue-600{color:#2563eb}
+.border-blue-600{border-color:#2563eb}
+.bg-red-500{background-color:#ef4444}
+.text-red-500{color:#ef4444}
+.border-red-500{border-color:#ef4444}
+.bg-red-600{background-color:#dc2626}
+.text-red-600{color:#dc2626}
+.border-red-600{border-color:#dc2626}
+.hover\:bg-white:hover{background-color:#fff}
+.hover\:bg-amber-500:hover{background-color:#f59e0b}
+.hover\:bg-blue-500:hover{background-color:#3b82f6}
+.hover\:bg-emerald-600:hover{background-color:#059669}
+.hover\:bg-gray-700:hover{background-color:#374151}
+.hover\:bg-red-500:hover{background-color:#ef4444}
+.hidden{display:none}
+@media (min-width:768px){.md\:flex-row{flex-direction:row}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-sm{font-size:.875rem;line-height:1.25rem}}
+@media (min-width:1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:col-span-1{grid-column:span 1/span 1}.lg\:col-span-3{grid-column:span 3/span 3}}
+</style>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col">
+
+    <!-- الرأس -->
+    <header class="bg-gray-900 border-b border-gray-800 p-4 sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold text-amber-500">منظومة المعالجة الحسية لرسوم كتب الأطفال</h1>
+                <p class="text-xs md:text-sm text-gray-400">نموذج تفاعلي بإشراف بشري لضعف البصر، الـ CVI، وكف البصر التام</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <input type="file" id="imageUpload" accept="image/*" class="hidden">
+                <label for="imageUpload" class="bg-amber-600 hover:bg-amber-500 text-white font-semibold py-2 px-4 rounded-lg cursor-pointer transition text-sm">
+                    ارفع صفحة من القصة 📁
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <!-- الهيكل الرئيسي -->
+    <main class="flex-1 container mx-auto p-4 grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+        <!-- اللوحة الجانبية -->
+        <aside class="lg:col-span-1 bg-gray-900 border border-gray-800 rounded-xl p-4 flex flex-col gap-4 shadow-sm">
+            <h2 class="text-lg font-bold border-b border-gray-800 pb-2 text-gray-200">الأدوات الأربعة</h2>
+
+            <div class="flex flex-col gap-2">
+                <button onclick="switchTab('tab1')" id="btn-tab1" class="tab-btn w-full text-right py-3 px-4 rounded-lg font-semibold bg-amber-600 text-white flex items-center gap-2 transition">
+                    <span>🎨</span> 1. تكييف التباين اللوني والـ CVI
+                </button>
+                <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn w-full text-right py-3 px-4 rounded-lg font-semibold bg-gray-800 hover:bg-gray-750 text-gray-300 flex items-center gap-2 transition">
+                    <span>🪄</span> 2. عزل المشتتات والخطوط السميكة
+                </button>
+                <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn w-full text-right py-3 px-4 rounded-lg font-semibold bg-gray-800 hover:bg-gray-750 text-gray-300 flex items-center gap-2 transition">
+                    <span>🖐️</span> 3. محول الرسوم لخرائط لمسية
+                </button>
+                <button onclick="switchTab('tab4')" id="btn-tab4" class="tab-btn w-full text-right py-3 px-4 rounded-lg font-semibold bg-gray-800 hover:bg-gray-750 text-gray-300 flex items-center gap-2 transition">
+                    <span>🔊</span> 4. العارض متعدد الأنماط الحسية
+                </button>
+                <button onclick="switchTab('tab5')" id="btn-tab5" class="tab-btn w-full text-right py-3 px-4 rounded-lg font-semibold bg-gray-800 hover:bg-gray-750 text-gray-300 flex items-center gap-2 transition">
+                    <span>📊</span> 5. القياس والتوثيق
+                </button>
+                <button onclick="switchTab('tab6')" id="btn-tab6" class="tab-btn w-full text-right py-3 px-4 rounded-lg font-semibold bg-gray-800 hover:bg-gray-750 text-gray-300 flex items-center gap-2 transition">
+                    <span>🧩</span> 6. التجزئة والعمق والتشخيص
+                </button>
+            </div>
+
+            <hr class="border-gray-800 my-2">
+
+            <!-- متحكمات التبويب الأول -->
+            <div id="controls-tab1" class="tab-content flex flex-col gap-4">
+                <h3 class="font-bold text-amber-500 text-sm">متحكمات تكييف التباين و CVI:</h3>
+                <div class="bg-gray-950 p-3 rounded-lg text-xs border border-gray-800 flex flex-col gap-2">
+                    <p class="font-semibold">قياس التباين (WCAG Contrast):</p>
+                    <p class="text-gray-400">انقر على الرسم لالتقاط لون العنصر ثم لون الخلفية (أو العكس).</p>
+                    <div class="flex flex-col gap-1 mt-1">
+                        <span id="fgColorBadge" class="p-1.5 rounded bg-gray-800 border border-gray-700">العنصر: -</span>
+                        <span id="bgColorBadge" class="p-1.5 rounded bg-gray-800 border border-gray-700">الخلفية: -</span>
+                    </div>
+                    <div id="ratioResult" class="text-center font-bold text-xs text-gray-300 mt-1 p-2 bg-gray-900 rounded">النسبة المحسوبة: --</div>
+                </div>
+
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1">لون التركيز المحفز لـ CVI:</label>
+                    <select id="cviPaletteSelect" class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-xs text-gray-100">
+                        <option value="yellow">أصفر ساطع (#FACC15) على خلفية سوداء (#000000)</option>
+                        <option value="red">أحمر فاقع (#EF4444) على خلفية سوداء (#000000)</option>
+                        <option value="cyan">سماوي مشع (#22D3EE) على خلفية سوداء (#000000)</option>
+                    </select>
+                </div>
+
+                <label class="flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+                    <input type="checkbox" id="cviIsolateBg" checked class="accent-amber-500">
+                    عزل الخلفية إلى أسود نقي (#000000) لتقليل التشتت
+                </label>
+
+                <button onclick="applyCvirRemap()" class="w-full bg-red-600 hover:bg-red-500 py-2 px-4 rounded font-bold text-sm transition">
+                    تطبيق معالجة CVI المحددة ⚡
+                </button>
+            </div>
+
+            <!-- متحكمات التبويب الثاني -->
+            <div id="controls-tab2" class="tab-content hidden flex flex-col gap-4">
+                <h3 class="font-bold text-amber-500 text-sm">متحكمات التبسيط وعزل المشتتات:</h3>
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1">حساسية استخلاص الحواف:</label>
+                    <input type="range" id="edgeThreshold" min="15" max="160" value="55" oninput="applyEdgeFilter()" class="w-full accent-amber-500">
+                </div>
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1">مستوى عزل المشتتات وتغليظ الخطوط:</label>
+                    <input type="range" id="clutterLevel" min="1" max="10" value="5" oninput="applyEdgeFilter()" class="w-full accent-amber-500">
+                </div>
+                <p class="text-[11px] text-gray-400 p-2 bg-gray-950 rounded border border-gray-800">
+                    يُوصى بمراجعة المخرجات يدوياً (Human-in-the-Loop) لضمان بقاء البؤرة السردية واضحة دون حذف عناصر قصصية جوهرية.
+                </p>
+            </div>
+
+            <!-- متحكمات التبويب الثالث -->
+            <div id="controls-tab3" class="tab-content hidden flex flex-col gap-4">
+                <h3 class="font-bold text-amber-500 text-sm">تحضير الخرائط اللمسية (Swell / PIAF):</h3>
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1">عتبة الكثافة للتحويل الثنائي (0-255):</label>
+                    <input type="range" id="swellThreshold" min="40" max="200" value="110" class="w-full accent-amber-500">
+                </div>
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1">سُمك الخط المتجهي (مم بمقياس 1:1):</label>
+                    <input type="number" id="svgStrokeMm" min="1" max="8" step="0.5" value="2.5" class="w-full bg-gray-800 border border-gray-700 rounded p-1.5 text-xs text-gray-100">
+                </div>
+                <button onclick="convertToSwellPaper()" class="w-full bg-gray-100 hover:bg-white text-gray-950 font-bold py-2 px-4 rounded text-sm transition">
+                    معاينة نمط الورق النافخ 📄
+                </button>
+                <div class="flex gap-2">
+                    <input type="number" id="pageW" value="262.5" step="0.5" title="عرض منطقة الطباعة (مم)" class="w-full bg-gray-800 border border-gray-700 rounded p-1.5 text-xs text-gray-100">
+                    <input type="number" id="pageH" value="210" step="0.5" title="ارتفاع منطقة الطباعة (مم)" class="w-full bg-gray-800 border border-gray-700 rounded p-1.5 text-xs text-gray-100">
+                </div>
+                <button onclick="exportAsSVG()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-4 rounded text-sm transition">
+                    تصدير SVG متجهي 1:1 📐
+                </button>
+                <p class="text-[11px] text-gray-400">
+                    يحوّل حواف الصورة الفعلية إلى مسارات متجهة (تتبّع بكسلي) بمقياس 1:1 داخل منطقة الطباعة (عرض×ارتفاع بالمم). لا يطبّق حجب تقاطعات بعد؛ دقّق المسارات قبل الطباعة الحرارية.
+                </p>
+            </div>
+
+            <!-- متحكمات التبويب الرابع -->
+            <div id="controls-tab4" class="tab-content hidden flex flex-col gap-4">
+                <h3 class="font-bold text-amber-500 text-sm">العارض متعدد الأنماط والسرد الصوتي:</h3>
+                <div class="flex flex-col gap-2">
+                    <button onclick="setViewMode('standard', this)" class="view-mode-btn bg-amber-600 text-white py-1.5 px-2 rounded text-xs font-semibold">1. الوضع الأصلي</button>
+                    <button onclick="setViewMode('cvi', this)" class="view-mode-btn bg-gray-800 text-gray-300 py-1.5 px-2 rounded text-xs">2. وضع التباين العالي (CVI)</button>
+                    <button onclick="setViewMode('audio-tactile', this)" class="view-mode-btn bg-gray-800 text-gray-300 py-1.5 px-2 rounded text-xs">3. وضع الاستكشاف الصوتي الوصفي 🔊</button>
+                </div>
+
+                <div id="viewerGuidance" class="text-xs text-gray-300 p-2.5 bg-gray-950 rounded border border-gray-800 hidden flex flex-col gap-2">
+                    <p class="font-semibold text-amber-400">تخصيص الوصف الدلالي للمناطق:</p>
+                    <label class="text-[11px] text-gray-400">وصف المنطقة المنقورة (أو الافتراضي):</label>
+                    <textarea id="customNarrationInput" rows="3" class="w-full bg-gray-900 border border-gray-700 rounded p-1.5 text-xs text-gray-100" placeholder="اكتب وصفاً مخصصاً للمنطقة المحددة..."></textarea>
+                    <button onclick="saveRegionDescription()" class="bg-emerald-700 hover:bg-emerald-600 text-white py-1 px-2 rounded text-xs font-semibold">
+                        حفظ وصف المنطقة الحالية
+                    </button>
+                </div>
+            </div>
+
+            <div id="controls-tab5" class="tab-content hidden flex flex-col gap-2">
+                <h3 class="font-bold text-amber-500 text-sm">القياس والتوثيق (مؤشرات أولية):</h3>
+                <input type="text" id="pageLabel" placeholder="اسم الصفحة (مثل page01)" class="w-full bg-gray-800 border border-gray-700 rounded p-1.5 text-xs text-gray-100">
+                <label class="text-xs text-gray-400">رسم كنتوري مرجعي (خطوط داكنة على خلفية فاتحة):</label>
+                <input type="file" id="refUpload" accept="image/*" class="text-xs text-gray-300">
+                <span id="refStatus" class="text-[11px] text-gray-500">لم يُرفع مرجع (ارفع الصفحة أولاً)</span>
+                <label class="text-xs text-gray-400">هامش التسامح (بكسل):</label>
+                <input type="number" id="tolPx" value="2" min="0" max="10" class="w-full bg-gray-800 border border-gray-700 rounded p-1.5 text-xs text-gray-100">
+                <label class="text-xs text-gray-400">زمن المعالجة اليدوية للصفحة (ثانية):</label>
+                <input type="number" id="manualSec" min="0" class="w-full bg-gray-800 border border-gray-700 rounded p-1.5 text-xs text-gray-100">
+                <label class="text-xs text-gray-400">زمن المراجعة البشرية للمخرج الآلي (ثانية):</label>
+                <input type="number" id="reviewSec" value="0" min="0" class="w-full bg-gray-800 border border-gray-700 rounded p-1.5 text-xs text-gray-100">
+                <button onclick="runMeasure()" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2 px-3 rounded text-xs transition">قياس الصفحة الحالية 📊</button>
+                <button onclick="addLog()" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2 px-3 rounded text-xs transition">إضافة إلى السجل ➕</button>
+                <button onclick="exportCsv()" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2 px-3 rounded text-xs transition">تصدير السجل CSV 💾</button>
+                <div id="measureOut" class="text-xs text-gray-200 p-2 bg-gray-950 rounded border border-gray-800">لا قياس بعد.</div>
+                <div id="logOut" class="text-xs text-gray-300 p-2 bg-gray-950 rounded border border-gray-800">السجل: 0 صفحة</div>
+                <p class="text-[11px] text-gray-400">تُقاس الحواف بحساسية شريط «استخلاص الحواف». الدقة/الاسترجاع/F1 بهامش تسامح. زمن المعالجة الآلية = زمن الحساب + زمن المراجعة البشرية.</p>
+            </div>
+
+            <div id="controls-tab6" class="tab-content hidden flex flex-col gap-2">
+                <h3 class="font-bold text-amber-500 text-sm">التجزئة المناطقية والأدوار السردية:</h3>
+                <label class="text-xs text-gray-400">عدد المجموعات اللونية (K):</label>
+                <input type="number" id="segK" value="6" min="3" max="12" class="w-full bg-gray-800 border border-gray-700 rounded p-1.5 text-xs text-gray-100">
+                <button onclick="segmentImage()" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2 px-3 rounded text-xs transition">تجزئة الصفحة إلى مناطق 🧩</button>
+                <div id="regionInfo" class="text-xs text-gray-300 p-2 bg-gray-950 rounded border border-gray-800">انقر على منطقة بعد التجزئة.</div>
+                <input type="text" id="regLabel" placeholder="اسم العنصر (مثل: الأرنب)" class="w-full bg-gray-800 border border-gray-700 rounded p-1.5 text-xs text-gray-100">
+                <select id="regRole" class="w-full bg-gray-800 border border-gray-700 rounded p-1.5 text-xs text-gray-100">
+                    <option value="focus">الشخصية المحورية</option>
+                    <option value="support">عنصر داعم</option>
+                    <option value="background">الفضاء المحيط</option>
+                </select>
+                <label class="text-xs text-gray-400">ترتيب الطبقة Z (0 = الأبعد):</label>
+                <input type="number" id="regZ" value="1" min="0" max="9" class="w-full bg-gray-800 border border-gray-700 rounded p-1.5 text-xs text-gray-100">
+                <textarea id="regDesc" rows="2" placeholder="الوصف السمعي للمنطقة" class="w-full bg-gray-800 border border-gray-700 rounded p-1.5 text-xs text-gray-100"></textarea>
+                <button onclick="saveRegion()" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2 px-3 rounded text-xs transition">حفظ بيانات المنطقة ✔</button>
+                <button onclick="runDiagnosis()" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2 px-3 rounded text-xs transition">التقرير التشخيصي الآلي 📋</button>
+                <button onclick="exportDepth()" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2 px-3 rounded text-xs transition">تصدير خريطة الارتفاع PNG 🏔️</button>
+                <button onclick="exportOcclusionSVG()" class="w-full bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2 px-3 rounded text-xs transition">تصدير SVG بحجب التقاطعات 📐</button>
+                <div id="diagOut" class="text-xs text-gray-200 p-2 bg-gray-950 rounded border border-gray-800">لا تقرير بعد.</div>
+                <p class="text-[11px] text-gray-400">التجزئة لونية-مناطقية وتُسمّى المناطق يدوياً (Human-in-the-Loop). خريطة الارتفاع نسبية بحسب ترتيب الطبقات. عتبات التقرير افتراضية وتحتاج سنداً علمياً قبل اعتمادها.</p>
+            </div>
+        </aside>
+
+        <!-- لوحة الرسم المركزية -->
+        <section class="lg:col-span-3 bg-gray-900 border border-gray-800 rounded-xl p-6 flex flex-col items-center justify-center min-h-[500px] shadow-sm">
+            <div id="noImagePlaceholder" class="text-center p-8">
+                <span class="text-6xl block mb-4">🖼️</span>
+                <p class="text-gray-300 font-semibold text-lg">بانتظار رفع لوحة القصة...</p>
+                <p class="text-gray-500 text-sm mt-1">ارفع صورة لبدء التجريب والتدقيق الحسي</p>
+            </div>
+
+            <div id="canvasContainer" class="hidden w-full h-full flex flex-col items-center gap-4">
+                <div class="text-xs text-gray-400 flex flex-wrap gap-3 justify-center">
+                    <span id="lastClickedZone">المنطقة المحددة: الوسط</span>
+                    <span>•</span>
+                    <span>انقر على اللوحة للتفاعل أو القياس</span>
+                </div>
+                <div class="relative border-4 border-gray-800 rounded-lg overflow-hidden max-w-full">
+                    <canvas id="canvas" class="cursor-crosshair max-w-full block"></canvas>
+                </div>
+                <button id="resetImageBtn" onclick="resetToOriginal()" class="text-xs bg-gray-800 hover:bg-gray-700 py-1.5 px-3 rounded text-gray-300 transition">
+                    استعادة الصورة الأصلية 🔄
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-950 border-t border-gray-900 p-4 text-center text-xs text-gray-500">
+        منظومة المعالجة الحسية لرسوم كتب الأطفال • نموذج تطبيقي بإشراف بشري لخدمة أبحاث الإتاحة البصرية والحسية.
+    </footer>
+
+    <script>
+        let originalImage = null;
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+        let fgColor = null;
+        let bgColor = null;
+        let pickingMode = 'fg';
+        let activeTab = 'tab1';
+        let viewMode = 'standard';
+        let currentZoneKey = 'center';
+
+        const zoneNamesAr = {
+            center: 'الوسط',
+            top: 'الأعلى',
+            bottom: 'الأسفل',
+            left: 'اليسار',
+            right: 'اليمين'
+        };
+
+        const semanticDescriptions = {
+            center: "العنصر الرئيسي في وسط المشهد؛ يمكن تخصيص وصفه بدقة حسب القصة.",
+            top: "الجزء العلوي من الصفحة؛ يُرجى إدخال وصف سردي ملائم لعمر الطفل.",
+            bottom: "الجزء السفلي من الصفحة؛ يُرجى إدخال وصف سردي ملائم لعمر الطفل.",
+            left: "الجانب الأيسر من المشهد؛ يُرجى إدخال وصف سردي ملائم لعمر الطفل.",
+            right: "الجانب الأيمن من المشهد؛ يُرجى إدخال وصف سردي ملائم لعمر الطفل."
+        };
+
+        document.getElementById('imageUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                originalImage = new Image();
+                originalImage.onload = function() {
+                    document.getElementById('noImagePlaceholder').classList.add('hidden');
+                    document.getElementById('canvasContainer').classList.remove('hidden');
+
+                    const maxDim = 600;
+                    let w = originalImage.width;
+                    let h = originalImage.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = (maxDim / w) * h;
+                            w = maxDim;
+                        } else {
+                            w = (maxDim / h) * w;
+                            h = maxDim;
+                        }
+                    }
+                    canvas.width = Math.round(w);
+                    canvas.height = Math.round(h);
+                    ctx.drawImage(originalImage, 0, 0, canvas.width, canvas.height);
+                };
+                originalImage.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function switchTab(tabId) {
+            activeTab = tabId;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn w-full text-right py-3 px-4 rounded-lg font-semibold bg-gray-800 hover:bg-gray-750 text-gray-300 flex items-center gap-2 transition';
+            });
+            document.getElementById('btn-' + tabId).className = 'tab-btn w-full text-right py-3 px-4 rounded-lg font-semibold bg-amber-600 text-white flex items-center gap-2 transition';
+
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+            document.getElementById('controls-' + tabId).classList.remove('hidden');
+
+            if (tabId === 'tab4') {
+                document.getElementById('viewerGuidance').classList.remove('hidden');
+                document.getElementById('customNarrationInput').value = semanticDescriptions[currentZoneKey] || '';
+            } else {
+                document.getElementById('viewerGuidance').classList.add('hidden');
+                resetToOriginal();
+            }
+        }
+
+        function resetToOriginal() {
+            if (!originalImage) return;
+            ctx.drawImage(originalImage, 0, 0, canvas.width, canvas.height);
+        }
+
+        function detectZone(x, y) {
+            if (y < canvas.height * 0.3) return 'top';
+            if (y > canvas.height * 0.7) return 'bottom';
+            if (x < canvas.width * 0.3) return 'left';
+            if (x > canvas.width * 0.7) return 'right';
+            return 'center';
+        }
+
+        canvas.addEventListener('click', function(e) {
+            if (!originalImage) return;
+            const rect = canvas.getBoundingClientRect();
+            const x = Math.min(canvas.width - 1, Math.max(0, Math.round((e.clientX - rect.left) * (canvas.width / rect.width))));
+            const y = Math.min(canvas.height - 1, Math.max(0, Math.round((e.clientY - rect.top) * (canvas.height / rect.height))));
+
+            currentZoneKey = detectZone(x, y);
+            document.getElementById('lastClickedZone').innerText = `المنطقة المحددة: ${zoneNamesAr[currentZoneKey]}`;
+
+            if (activeTab === 'tab1') {
+                const pixel = ctx.getImageData(x, y, 1, 1).data;
+                const rgb = { r: pixel[0], g: pixel[1], b: pixel[2] };
+                const hex = '#' + ((1 << 24) + (rgb.r << 16) + (rgb.g << 8) + rgb.b).toString(16).slice(1).toUpperCase();
+                const textColor = getLuminance(rgb.r, rgb.g, rgb.b) > 0.45 ? '#000000' : '#FFFFFF';
+
+                if (pickingMode === 'fg') {
+                    fgColor = rgb;
+                    const badge = document.getElementById('fgColorBadge');
+                    badge.innerText = `العنصر: ${hex}`;
+                    badge.style.backgroundColor = hex;
+                    badge.style.color = textColor;
+                    pickingMode = 'bg';
+                } else {
+                    bgColor = rgb;
+                    const badge = document.getElementById('bgColorBadge');
+                    badge.innerText = `الخلفية: ${hex}`;
+                    badge.style.backgroundColor = hex;
+                    badge.style.color = textColor;
+                    pickingMode = 'fg';
+                }
+
+                if (fgColor && bgColor) {
+                    calculateContrast();
+                }
+            } else if (activeTab === 'tab4') {
+                document.getElementById('customNarrationInput').value = semanticDescriptions[currentZoneKey] || '';
+                if (viewMode === 'audio-tactile') {
+                    speakRegion(currentZoneKey);
+                }
+            }
+        });
+
+        function getLuminance(r, g, b) {
+            const a = [r, g, b].map(v => {
+                const norm = v / 255;
+                return norm <= 0.03928 ? norm / 12.92 : Math.pow((norm + 0.055) / 1.055, 2.4);
+            });
+            return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+        }
+
+        function calculateContrast() {
+            const l1 = getLuminance(fgColor.r, fgColor.g, fgColor.b);
+            const l2 = getLuminance(bgColor.r, bgColor.g, bgColor.b);
+            const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+
+            const el = document.getElementById('ratioResult');
+            const status = ratio >= 7 ? 'مطابق لحد AAA (7:1)' : (ratio >= 4.5 ? 'مطابق لحد AA (4.5:1) - دون AAA' : 'أقل من 4.5:1');
+            el.innerText = `النسبة: ${ratio.toFixed(2)}:1 (${status})`;
+            el.className = ratio >= 7
+                ? 'text-center font-bold text-xs text-emerald-300 mt-1 p-2 bg-emerald-950 rounded border border-emerald-800'
+                : (ratio >= 4.5
+                    ? 'text-center font-bold text-xs text-amber-300 mt-1 p-2 bg-amber-950 rounded border border-amber-800'
+                    : 'text-center font-bold text-xs text-rose-300 mt-1 p-2 bg-rose-950 rounded border border-rose-800');
+        }
+
+        function getCviRgb(paletteKey) {
+            if (paletteKey === 'red') return { r: 239, g: 68, b: 68 };
+            if (paletteKey === 'cyan') return { r: 34, g: 211, b: 238 };
+            return { r: 250, g: 204, b: 21 }; // yellow
+        }
+
+        function applyCvirRemap() {
+            if (!originalImage) return;
+            resetToOriginal();
+            const paletteKey = document.getElementById('cviPaletteSelect').value;
+            const isolateBg = document.getElementById('cviIsolateBg').checked;
+            const accent = getCviRgb(paletteKey);
+
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = imgData.data;
+
+            for (let i = 0; i < data.length; i += 4) {
+                const lum = getLuminance(data[i], data[i + 1], data[i + 2]);
+                if (lum < 0.18 && isolateBg) {
+                    data[i] = 0;
+                    data[i + 1] = 0;
+                    data[i + 2] = 0;
+                } else if (lum >= 0.45) {
+                    data[i] = accent.r;
+                    data[i + 1] = accent.g;
+                    data[i + 2] = accent.b;
+                } else {
+                    const scale = isolateBg ? 0.35 : 0.65;
+                    data[i] = Math.round(accent.r * scale);
+                    data[i + 1] = Math.round(accent.g * scale);
+                    data[i + 2] = Math.round(accent.b * scale);
+                }
+            }
+            ctx.putImageData(imgData, 0, 0);
+        }
+
+        function applyEdgeFilter() {
+            if (!originalImage) return;
+            resetToOriginal();
+            const threshold = parseInt(document.getElementById('edgeThreshold').value, 10);
+            const clutter = parseInt(document.getElementById('clutterLevel').value, 10);
+
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = imgData.data;
+            const width = imgData.width;
+            const height = imgData.height;
+            for (let i = 0; i < data.length; i += 4) { data[i] = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]; }
+            const edgeData = new Uint8ClampedArray(data.length);
+
+            for (let y = 1; y < height - 1; y++) {
+                for (let x = 1; x < width - 1; x++) {
+                    const idx = (y * width + x) * 4;
+                    const valX =
+                        (data[((y - 1) * width + (x + 1)) * 4] + 2 * data[(y * width + (x + 1)) * 4] + data[((y + 1) * width + (x + 1)) * 4]) -
+                        (data[((y - 1) * width + (x - 1)) * 4] + 2 * data[(y * width + (x - 1)) * 4] + data[((y + 1) * width + (x - 1)) * 4]);
+
+                    const valY =
+                        (data[((y + 1) * width + (x - 1)) * 4] + 2 * data[((y + 1) * width + x) * 4] + data[((y + 1) * width + (x + 1)) * 4]) -
+                        (data[((y - 1) * width + (x - 1)) * 4] + 2 * data[((y - 1) * width + x) * 4] + data[((y - 1) * width + (x + 1)) * 4]);
+
+                    const magnitude = Math.sqrt(valX * valX + valY * valY);
+                    if (magnitude > threshold) {
+                        edgeData[idx] = 250;
+                        edgeData[idx + 1] = 204;
+                        edgeData[idx + 2] = 21;
+                        edgeData[idx + 3] = 255;
+                    } else {
+                        edgeData[idx] = 0;
+                        edgeData[idx + 1] = 0;
+                        edgeData[idx + 2] = 0;
+                        edgeData[idx + 3] = 255;
+                    }
+                }
+            }
+
+            const finalImgData = ctx.createImageData(width, height);
+            const thickEdges = finalImgData.data;
+            const dilateRadius = clutter >= 7 ? 2 : 1;
+
+            for (let y = dilateRadius; y < height - dilateRadius; y++) {
+                for (let x = dilateRadius; x < width - dilateRadius; x++) {
+                    const idx = (y * width + x) * 4;
+                    let hasEdgeNeighbor = false;
+
+                    for (let dy = -dilateRadius; dy <= dilateRadius; dy++) {
+                        for (let dx = -dilateRadius; dx <= dilateRadius; dx++) {
+                            const nIdx = ((y + dy) * width + (x + dx)) * 4;
+                            if (edgeData[nIdx] === 250) {
+                                hasEdgeNeighbor = true;
+                                break;
+                            }
+                        }
+                        if (hasEdgeNeighbor) break;
+                    }
+
+                    if (hasEdgeNeighbor) {
+                        thickEdges[idx] = 250;
+                        thickEdges[idx + 1] = 204;
+                        thickEdges[idx + 2] = 21;
+                        thickEdges[idx + 3] = 255;
+                    } else {
+                        thickEdges[idx] = 0;
+                        thickEdges[idx + 1] = 0;
+                        thickEdges[idx + 2] = 0;
+                        thickEdges[idx + 3] = 255;
+                    }
+                }
+            }
+            ctx.putImageData(finalImgData, 0, 0);
+        }
+
+        function convertToSwellPaper() {
+            if (!originalImage) return;
+            resetToOriginal();
+            const threshold = parseInt(document.getElementById('swellThreshold').value, 10);
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = imgData.data;
+
+            for (let i = 0; i < data.length; i += 4) {
+                const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+                const val = gray < threshold ? 0 : 255;
+                data[i] = val;
+                data[i + 1] = val;
+                data[i + 2] = val;
+            }
+            ctx.putImageData(imgData, 0, 0);
+        }
+
+        function setViewMode(mode, btnEl) {
+            viewMode = mode;
+            document.querySelectorAll('.view-mode-btn').forEach(btn => {
+                btn.className = 'view-mode-btn bg-gray-800 text-gray-300 py-1.5 px-2 rounded text-xs transition';
+            });
+            if (btnEl) {
+                btnEl.className = 'view-mode-btn bg-amber-600 text-white py-1.5 px-2 rounded text-xs font-semibold';
+            }
+
+            if (mode === 'standard') {
+                resetToOriginal();
+            } else {
+                applyCvirRemap();
+            }
+        }
+
+        function saveRegionDescription() {
+            const val = document.getElementById('customNarrationInput').value.trim();
+            if (val) {
+                semanticDescriptions[currentZoneKey] = val;
+            }
+        }
+
+        function speakRegion(zoneKey) {
+            if (!window.speechSynthesis) return;
+            window.speechSynthesis.cancel();
+            const textToSpeak = semanticDescriptions[zoneKey] || semanticDescriptions.center;
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            utterance.lang = 'ar-SA';
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // ===== أدوات مشتركة للقياس والتصدير =====
+        function grayOf(img, w, h) {
+            const c = document.createElement('canvas'); c.width = w; c.height = h;
+            const x = c.getContext('2d', { willReadFrequently: true });
+            x.drawImage(img, 0, 0, w, h);
+            const d = x.getImageData(0, 0, w, h).data, g = new Float32Array(w * h);
+            for (let i = 0; i < g.length; i++) g[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
+            return g;
+        }
+        function sobelMask(g, w, h, thr) {
+            const m = new Uint8Array(w * h);
+            for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+                const i = y * w + x;
+                const gx = (g[i - w + 1] + 2 * g[i + 1] + g[i + w + 1]) - (g[i - w - 1] + 2 * g[i - 1] + g[i + w - 1]);
+                const gy = (g[i + w - 1] + 2 * g[i + w] + g[i + w + 1]) - (g[i - w - 1] + 2 * g[i - w] + g[i - w + 1]);
+                if (Math.hypot(gx, gy) > thr) m[i] = 1;
+            }
+            return m;
+        }
+        function dilateMask(m, w, h, r) {
+            if (r < 1) return m;
+            const t = new Uint8Array(w * h), o = new Uint8Array(w * h);
+            for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+                let v = 0;
+                for (let k = -r; k <= r && !v; k++) { const xx = x + k; if (xx >= 0 && xx < w && m[y * w + xx]) v = 1; }
+                t[y * w + x] = v;
+            }
+            for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+                let v = 0;
+                for (let k = -r; k <= r && !v; k++) { const yy = y + k; if (yy >= 0 && yy < h && t[yy * w + x]) v = 1; }
+                o[y * w + x] = v;
+            }
+            return o;
+        }
+        const $ = id => document.getElementById(id);
+        const pct = v => v == null ? '—' : (v * 100).toFixed(1) + '%';
+
+        // ===== تصدير SVG متجهي من حواف الصورة الفعلية =====
+        function exportAsSVG() {
+            if (!originalImage) return;
+            const W = parseFloat($('pageW').value) || 262.5, H = parseFloat($('pageH').value) || 210;
+            const strokeMm = parseFloat($('svgStrokeMm').value) || 2.5;
+            const w = canvas.width, h = canvas.height, s = Math.min(W / w, H / h); // مم لكل بكسل
+            let m = sobelMask(grayOf(originalImage, w, h), w, h, +$('edgeThreshold').value);
+            m = dilateMask(m, w, h, Math.max(0, Math.round((strokeMm / s - 1) / 2)));
+            const ox = (W - w * s) / 2, oy = (H - h * s) / 2, f = v => v.toFixed(2);
+            let d = '';
+            for (let y = 0; y < h; y++) {
+                let x = 0;
+                while (x < w) {
+                    if (m[y * w + x]) {
+                        const x0 = x; while (x < w && m[y * w + x]) x++;
+                        d += `M${f(ox + x0 * s)} ${f(oy + y * s)}h${f((x - x0) * s)}v${f(s)}h-${f((x - x0) * s)}z`;
+                    } else x++;
+                }
+            }
+            const svg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}mm" height="${H}mm" shape-rendering="crispEdges">\n<rect width="${W}" height="${H}" fill="#FFFFFF"/>\n<path d="${d}" fill="#000000"/>\n</svg>`;
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+            a.download = 'tactile-1to1-PIAF.svg';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            URL.revokeObjectURL(a.href);
+        }
+
+        // ===== وحدة القياس والتوثيق =====
+        let refMask = null, lastM = null, logRows = [];
+        $('refUpload').addEventListener('change', e => {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (!originalImage) { $('refStatus').innerText = 'ارفع صفحة القصة أولاً ثم المرجع'; return; }
+            const r = new FileReader();
+            r.onload = ev => {
+                const im = new Image();
+                im.onload = () => {
+                    const g = grayOf(im, canvas.width, canvas.height);
+                    refMask = new Uint8Array(g.length);
+                    for (let i = 0; i < g.length; i++) refMask[i] = g[i] < 128 ? 1 : 0;
+                    $('refStatus').innerText = 'تم تحميل المرجع ✔';
+                };
+                im.src = ev.target.result;
+            };
+            r.readAsDataURL(file);
+        });
+
+        function runMeasure() {
+            if (!originalImage) { $('measureOut').innerText = 'ارفع صفحة أولاً.'; return; }
+            const w = canvas.width, h = canvas.height, thr = +$('edgeThreshold').value, tol = +$('tolPx').value || 0;
+            const t0 = performance.now();
+            const m = sobelMask(grayOf(originalImage, w, h), w, h, thr);
+            const ms = performance.now() - t0;
+            let P = null, R = null, F = null;
+            if (refMask) {
+                const dm = dilateMask(m, w, h, tol), dr = dilateMask(refMask, w, h, tol);
+                let a = 0, b = 0, c = 0, d = 0;
+                for (let i = 0; i < m.length; i++) {
+                    if (m[i]) { a++; if (dr[i]) b++; }
+                    if (refMask[i]) { c++; if (dm[i]) d++; }
+                }
+                P = a ? b / a : 0; R = c ? d / c : 0; F = (P + R) ? 2 * P * R / (P + R) : 0;
+            }
+            const review = +$('reviewSec').value || 0, manual = +$('manualSec').value || 0;
+            const red = manual > 0 ? (1 - (ms / 1000 + review) / manual) * 100 : null;
+            lastM = { page: $('pageLabel').value || ('page' + (logRows.length + 1)), thr, tol, ms, review, manual, P, R, F, red };
+            $('measureOut').innerHTML = `زمن الحساب: ${ms.toFixed(1)} م.ث<br>` +
+                (refMask ? `الدقة: ${pct(P)} • الاسترجاع: ${pct(R)} • F1: ${pct(F)}` : 'لا مرجع كنتوري: لم تُحسب مطابقة الحواف') +
+                `<br>انخفاض الزمن: ${red == null ? '— (أدخل الزمن اليدوي)' : red.toFixed(1) + '%'}`;
+        }
+        function addLog() { if (lastM) { logRows.push(lastM); updateLog(); } }
+        function updateLog() {
+            const mean = k => { const v = logRows.map(r => r[k]).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+            const rd = mean('red');
+            $('logOut').innerHTML = `السجل: ${logRows.length} صفحة<br>متوسط F1: ${pct(mean('F'))} • متوسط انخفاض الزمن: ${rd == null ? '—' : rd.toFixed(1) + '%'}`;
+        }
+        function exportCsv() {
+            const hdr = 'page,edge_threshold,tolerance_px,compute_ms,review_s,manual_s,precision,recall,f1,time_reduction_pct';
+            const rows = logRows.map(r => [`"${r.page.replace(/"/g, '""')}"`, r.thr, r.tol, r.ms.toFixed(1), r.review, r.manual,
+                r.P ?? '', r.R ?? '', r.F ?? '', r.red == null ? '' : r.red.toFixed(2)].join(','));
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob(['\ufeff' + [hdr, ...rows].join('\n')], { type: 'text/csv;charset=utf-8' }));
+            a.download = 'measurements.csv';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            URL.revokeObjectURL(a.href);
+        }
+
+        // ===== التجزئة المناطقية والأدوار =====
+        let regions = [], labelMap = null, selRegion = null, segW = 0, segH = 0;
+        const PAL = [[239,68,68],[59,130,246],[34,197,94],[234,179,8],[168,85,247],[236,72,153],[20,184,166],[249,115,22]];
+        const DIAG = { maxRegions: 8, maxEdgeDensity: 0.12, minContrast: 7, weakEdgeRatio: 1.5 }; // عتبات افتراضية قابلة للتعديل
+        const segOK = () => labelMap && segW === canvas.width && segH === canvas.height;
+
+        function segmentImage() {
+            if (!originalImage) return;
+            const w = canvas.width, h = canvas.height, n = w * h, K = Math.min(12, Math.max(3, +$('segK').value || 6));
+            const c = document.createElement('canvas'); c.width = w; c.height = h;
+            const cx = c.getContext('2d', { willReadFrequently: true }); cx.drawImage(originalImage, 0, 0, w, h);
+            const d = cx.getImageData(0, 0, w, h).data;
+            let cen = []; for (let k = 0; k < K; k++) { const q = Math.floor((k + .5) / K * n) * 4; cen.push([d[q], d[q + 1], d[q + 2]]); }
+            const lab = new Uint8Array(n);
+            for (let it = 0; it < 8; it++) {
+                const sm = cen.map(() => [0, 0, 0, 0]);
+                for (let i = 0; i < n; i++) {
+                    let b = 0, bd = 1e9;
+                    for (let k = 0; k < K; k++) { const a = d[i*4]-cen[k][0], e = d[i*4+1]-cen[k][1], f = d[i*4+2]-cen[k][2], dd = a*a+e*e+f*f; if (dd < bd) { bd = dd; b = k; } }
+                    lab[i] = b; const t = sm[b]; t[0] += d[i*4]; t[1] += d[i*4+1]; t[2] += d[i*4+2]; t[3]++;
+                }
+                cen = cen.map((o, k) => sm[k][3] ? [sm[k][0]/sm[k][3], sm[k][1]/sm[k][3], sm[k][2]/sm[k][3]] : o);
+            }
+            const cc = new Int32Array(n).fill(-1), comps = [], st = [];
+            for (let i = 0; i < n; i++) {
+                if (cc[i] >= 0) continue;
+                const id = comps.length; let area = 0, sx = 0, sy = 0, r = 0, g = 0, b = 0;
+                st.push(i); cc[i] = id;
+                while (st.length) {
+                    const p = st.pop(), px = p % w, py = (p - px) / w;
+                    area++; sx += px; sy += py; r += d[p*4]; g += d[p*4+1]; b += d[p*4+2];
+                    const nb = [px > 0 ? p - 1 : -1, px < w - 1 ? p + 1 : -1, py > 0 ? p - w : -1, py < h - 1 ? p + w : -1];
+                    for (const q of nb) if (q >= 0 && cc[q] < 0 && lab[q] === lab[p]) { cc[q] = id; st.push(q); }
+                }
+                comps.push({ id, area, cx: sx/area, cy: sy/area, rgb: [r/area, g/area, b/area] });
+            }
+            const top = comps.slice().sort((a, b) => b.area - a.area).slice(0, 12);
+            const map = new Map(); regions = [];
+            top.forEach((c0, k) => { map.set(c0.id, k + 1); regions.push({ idx: k + 1, area: c0.area / n, cx: c0.cx, cy: c0.cy, rgb: c0.rgb, label: '', role: 'support', z: 1, desc: '' }); });
+            labelMap = new Uint8Array(n);
+            for (let i = 0; i < n; i++) labelMap[i] = map.get(cc[i]) || 0;
+            segW = w; segH = h;
+            const mid = labelMap[Math.floor(h / 2) * w + Math.floor(w / 2)];
+            regions.forEach(r => { if (r.idx === mid) { r.role = 'focus'; r.z = 2; } else if (r.idx === 1) { r.role = 'background'; r.z = 0; } });
+            selRegion = null; drawRegions();
+            $('regionInfo').innerText = `تمت التجزئة: ${regions.length} مناطق. انقر على منطقة لتسميتها وتحديد دورها.`;
+        }
+        function drawRegions() {
+            resetToOriginal();
+            const w = segW, h = segH, id = ctx.getImageData(0, 0, w, h), d = id.data;
+            for (let i = 0; i < w * h; i++) {
+                const k = labelMap[i]; if (!k) continue;
+                const col = PAL[k % PAL.length], a = selRegion === k ? 0.6 : 0.3;
+                for (let j = 0; j < 3; j++) d[i*4+j] = d[i*4+j] * (1 - a) + col[j] * a;
+            }
+            ctx.putImageData(id, 0, 0);
+            ctx.fillStyle = '#fff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 3; ctx.font = 'bold 14px sans-serif';
+            regions.forEach(r => { ctx.strokeText(r.idx, r.cx, r.cy); ctx.fillText(r.idx, r.cx, r.cy); });
+        }
+        canvas.addEventListener('click', function(e) {
+            if (!originalImage || !segOK()) return;
+            const rc = canvas.getBoundingClientRect();
+            const x = Math.min(canvas.width - 1, Math.max(0, Math.round((e.clientX - rc.left) * (canvas.width / rc.width))));
+            const y = Math.min(canvas.height - 1, Math.max(0, Math.round((e.clientY - rc.top) * (canvas.height / rc.height))));
+            const k = labelMap[y * canvas.width + x], r = regions.find(q => q.idx === k);
+            if (activeTab === 'tab6' && r) {
+                selRegion = k; drawRegions();
+                $('regLabel').value = r.label; $('regRole').value = r.role; $('regZ').value = r.z; $('regDesc').value = r.desc;
+                $('regionInfo').innerText = `المنطقة ${k} • المساحة ${(r.area * 100).toFixed(1)}%`;
+            } else if (activeTab === 'tab4' && viewMode === 'audio-tactile' && r && r.desc && window.speechSynthesis) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(r.desc); u.lang = 'ar-SA'; u.rate = 0.9; window.speechSynthesis.speak(u);
+            }
+        });
+        function saveRegion() {
+            const r = regions.find(q => q.idx === selRegion); if (!r) return;
+            r.label = $('regLabel').value; r.role = $('regRole').value; r.z = +$('regZ').value || 0; r.desc = $('regDesc').value.trim();
+            $('regionInfo').innerText = `حُفظت المنطقة ${r.idx}: ${r.label || 'بلا اسم'}`;
+        }
+        const _switchTab = switchTab;
+        switchTab = function(t) { _switchTab(t); if (t === 'tab6' && segOK()) drawRegions(); };
+
+        // ===== التقرير التشخيصي الآلي (المرحلة الأولى) =====
+        function runDiagnosis() {
+            if (!originalImage) return;
+            if (!segOK()) segmentImage();
+            const w = canvas.width, h = canvas.height, n = w * h, thr = +$('edgeThreshold').value;
+            const g = grayOf(originalImage, w, h), m = sobelMask(g, w, h, thr);
+            let ec = 0, mag = 0;
+            for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+                const i = y * w + x; if (!m[i]) continue; ec++;
+                const gx = (g[i-w+1]+2*g[i+1]+g[i+w+1])-(g[i-w-1]+2*g[i-1]+g[i+w-1]);
+                const gy = (g[i+w-1]+2*g[i+w]+g[i+w+1])-(g[i-w-1]+2*g[i-w]+g[i-w+1]);
+                mag += Math.hypot(gx, gy);
+            }
+            const density = ec / n, strength = ec ? mag / ec / thr : 0;
+            const big = regions.filter(r => r.area >= 0.01).length;
+            const grp = f => { const a = regions.filter(f); const A = a.reduce((s2, r) => s2 + r.area, 0); return A ? a.reduce((s2, r) => s2 + r.area * getLuminance(...r.rgb), 0) / A : null; };
+            const Lf = grp(r => r.role === 'focus'), Lb = grp(r => r.role !== 'focus');
+            const cr = (Lf != null && Lb != null) ? (Math.max(Lf, Lb) + .05) / (Math.min(Lf, Lb) + .05) : null;
+            const rec = [];
+            if (big > DIAG.maxRegions || density > DIAG.maxEdgeDensity) rec.push('ازدحام بصري مرتفع: ارفع «مستوى عزل المشتتات» أو بسّط الخلفية.');
+            if (cr == null) rec.push('لم يُحدَّد دور الشخصية المحورية: سمِّ المناطق أولاً.');
+            else if (cr < DIAG.minContrast) rec.push(`تباين الشكل/الخلفية ${cr.toFixed(2)}:1 دون ${DIAG.minContrast}:1: استخدم نمط CVI.`);
+            if (strength < DIAG.weakEdgeRatio) rec.push('الحواف ضعيفة: خفّض حساسية الاستخلاص أو قوِّ الخطوط.');
+            if (!rec.length) rec.push('لا ملاحظات ضمن العتبات الافتراضية.');
+            $('diagOut').innerHTML = `<b>مناطق ≥1%:</b> ${big} (حد ${DIAG.maxRegions})<br><b>كثافة الحواف:</b> ${(density*100).toFixed(1)}% (حد ${DIAG.maxEdgeDensity*100}%)<br><b>تباين الشكل/الخلفية (تقريب على مستوى المناطق):</b> ${cr == null ? '—' : cr.toFixed(2) + ':1'}<br><b>قوة الحواف/العتبة:</b> ${strength.toFixed(2)} (حد ${DIAG.weakEdgeRatio})<hr class="border-gray-800 my-1"><b>توصيات:</b><br>• ${rec.join('<br>• ')}`;
+        }
+
+        // ===== خريطة الارتفاع النسبية وSVG بحجب التقاطعات =====
+        function dl(blob, name) {
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+            document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(a.href);
+        }
+        function exportDepth() {
+            if (!segOK()) { $('diagOut').innerText = 'نفّذ التجزئة أولاً.'; return; }
+            const w = segW, h = segH, zmax = Math.max(1, ...regions.map(r => r.z));
+            const edge = dilateMask(sobelMask(grayOf(originalImage, w, h), w, h, +$('edgeThreshold').value), w, h, 1);
+            const c = document.createElement('canvas'); c.width = w; c.height = h;
+            const x = c.getContext('2d'), id = x.createImageData(w, h);
+            for (let i = 0; i < w * h; i++) {
+                const r = regions.find(q => q.idx === labelMap[i]);
+                const v = edge[i] ? 255 : (r ? Math.round(40 + 160 * r.z / zmax) : 0);
+                id.data[i*4] = id.data[i*4+1] = id.data[i*4+2] = v; id.data[i*4+3] = 255;
+            }
+            x.putImageData(id, 0, 0); c.toBlob(b => dl(b, 'relative-height-map.png'));
+        }
+        function runsPath(m, w, h, s, ox, oy) {
+            let d = ''; const f = v => v.toFixed(2);
+            for (let y = 0; y < h; y++) { let x = 0; while (x < w) {
+                if (m[y*w+x]) { const x0 = x; while (x < w && m[y*w+x]) x++; d += `M${f(ox+x0*s)} ${f(oy+y*s)}h${f((x-x0)*s)}v${f(s)}h-${f((x-x0)*s)}z`; } else x++;
+            } }
+            return d;
+        }
+        function exportOcclusionSVG() {
+            if (!segOK()) { $('diagOut').innerText = 'نفّذ التجزئة أولاً.'; return; }
+            const W = parseFloat($('pageW').value) || 262.5, H = parseFloat($('pageH').value) || 210, strokeMm = parseFloat($('svgStrokeMm').value) || 2.5;
+            const w = segW, h = segH, n = w * h, s = Math.min(W / w, H / h), rr = Math.max(1, Math.round((strokeMm / s - 1) / 2));
+            const ox = (W - w * s) / 2, oy = (H - h * s) / 2;
+            const order = regions.slice().sort((a, b) => a.z - b.z || b.area - a.area);
+            let body = '';
+            for (const r of order) {
+                const m = new Uint8Array(n), inv = new Uint8Array(n);
+                for (let i = 0; i < n; i++) { m[i] = labelMap[i] === r.idx ? 1 : 0; inv[i] = 1 - m[i]; }
+                const near = dilateMask(inv, w, h, rr), bd = new Uint8Array(n);
+                for (let i = 0; i < n; i++) bd[i] = m[i] && near[i] ? 1 : 0;
+                body += `<g id="z${r.z}-r${r.idx}"><path d="${runsPath(m, w, h, s, ox, oy)}" fill="#FFFFFF"/><path d="${runsPath(bd, w, h, s, ox, oy)}" fill="#000000"/></g>\n`;
+            }
+            dl(new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}mm" height="${H}mm" shape-rendering="crispEdges">\n<rect width="${W}" height="${H}" fill="#FFFFFF"/>\n${body}</svg>`], { type: 'image/svg+xml;charset=utf-8' }), 'tactile-occlusion-1to1.svg');
+        }
+    </script>
+</body>
+</html>
